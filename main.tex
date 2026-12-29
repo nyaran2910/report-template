@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{ltjsarticle}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{luatexja-fontspec}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{Noto Sans Mono}
+\setmainjfont[BoldFont={Noto Serif CJK JP Bold}]{Noto Serif CJK JP}
+\setsansjfont[BoldFont={Noto Sans CJK JP Bold}]{Noto Sans CJK JP}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{jvlisting}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\lstlistingname}{リスト}
+\lstset{
+  basicstyle=\ttfamily\small,
+  commentstyle=\color{gray},
+  frame=single,
+  numbers=left,
+  numberstyle=\ttfamily\scriptsize,
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=2
+}
+\sisetup{detect-all}
+
+\newcommand{\reporttitle}{題目}
+\newcommand{\subjectname}{科目名}
+% 本人情報（\reportauthor / \affiliation / \studentid）は Git 管理外の
+% personal.tex から読み込む。無い場合はプレースホルダーの example を使う。
+% ルールは AGENTS.md の「Personal Information Rule」を参照。
+\InputIfFileExists{personal.tex}{}{\input{personal.example.tex}}
+\newcommand{\submissiondate}{\today}
+\newcommand{\experimentdate}{}
+
+\newif\ifshortreport
+\shortreportfalse
+
+\begin{document}
+
+\ifshortreport
+  \begin{center}
+    {\LARGE\bfseries \reporttitle\par}
+  \end{center}
+  \vspace{1em}
+  \begin{flushright}
+    学籍番号：\studentid\quad 氏名：\reportauthor\\
+    提出日：\submissiondate
+  \end{flushright}
+  \hrule
+  \vspace{1.5em}
+\else
+  \hypersetup{pageanchor=false}
+  \begin{titlepage}
+    \centering
+    \vspace*{25mm}
+    {\Large \subjectname\par}
+    \vspace{18mm}
+    {\Huge\bfseries \reporttitle\par}
+    \vfill
+    \begin{tabular}{rl}
+      所属：& \affiliation \\
+      学籍番号：& \studentid \\
+      氏名：& \reportauthor \\
+      実施日：& \experimentdate \\
+      提出日：& \submissiondate
+    \end{tabular}
+    \vspace*{20mm}
+  \end{titlepage}
+  \hypersetup{pageanchor=true}
+  \pagenumbering{arabic}
+\fi
+
+\section{目的}
+
+\ifshortreport
+  \section{データ}
+
+\else
+  \section{原理}
+
+  \section{実験環境}
+
+  \section{課題内容}
+
+  \section{実施内容}
+
+  \section{実験結果}
+
+\fi
+
+\section{考察}
+
+\end{document}
